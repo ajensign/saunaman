@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.PROD
+const baseURL = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL
+  : import.meta.env.PROD
   ? 'https://api.saunaman-sf.com/api'
   : 'http://localhost:5001/api';
 
