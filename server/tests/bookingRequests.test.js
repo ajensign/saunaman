@@ -4,8 +4,8 @@ const { validateBooking, lockKeys, verifyIntent, decisionDeadline } = require('.
 function valid() { return { name: 'Test', email: 'test@example.com', phone: '5551234567', waiverAccepted: true, tentCount: 1, duration: 2, date: '2099-01-03T17:00:00-08:00', occasionType: 'Just friends', occasion: 'A sunset sauna with friends', groupSize: 12 }; }
 test('booking validates session details, waiver and server pricing', () => {
   const result = validateBooking(valid());
-  assert.equal(result.amountCents, 50000);
-  assert.equal(result.sessionAmountCents, 50000);
+  assert.equal(result.amountCents, 47000);
+  assert.equal(result.sessionAmountCents, 47000);
   assert.equal(result.tipCents, 0);
   assert.equal(+result.end - +result.start, 7200000);
   assert.throws(() => validateBooking({ ...valid(), waiverAccepted: false }));

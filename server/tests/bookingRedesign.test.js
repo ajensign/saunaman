@@ -12,8 +12,8 @@ function valid(overrides = {}) {
   };
 }
 
-test('hourly pricing with a 2-hour minimum: $250/hr for 1 tent, $350/hr for 2 tents', () => {
-  const expected = { 1: { 2: 50000, 3: 75000, 4: 100000 }, 2: { 2: 70000, 3: 105000, 4: 140000 } };
+test('hourly pricing with a 2-hour minimum: $235/hr for 1 tent, $350/hr for 2 tents', () => {
+  const expected = { 1: { 2: 47000, 3: 70500, 4: 94000 }, 2: { 2: 70000, 3: 105000, 4: 140000 } };
   for (const tents of [1, 2]) for (const hours of [2, 3, 4]) {
     assert.equal(sessionCents(tents, hours), expected[tents][hours]);
     const result = validateBooking(valid({ tentCount: tents, duration: hours, groupSize: 12 }));
@@ -28,7 +28,7 @@ test('checkout takes no tip: the total is the session price and a tip amount is 
   for (const tipCents of [undefined, null, '', 0]) {
     const result = validateBooking(valid({ tipCents }));
     assert.equal(result.tipCents, 0);
-    assert.equal(result.amountCents, 50000);
+    assert.equal(result.amountCents, 47000);
   }
   for (const tipCents of [9000, 1, -1, '500']) {
     assert.throws(() => validateBooking(valid({ tipCents })), /after your session/, `tip ${tipCents} should be rejected`);

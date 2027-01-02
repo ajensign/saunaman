@@ -51,7 +51,7 @@ test('creates a request authorized for the session price only, with event info',
   assert.equal(res.statusCode, 201);
   assert.equal(created.length, 1);
   const r = created[0];
-  assert.equal(r.sessionAmountCents, 50000); assert.equal(r.tipCents, 0); assert.equal(r.amountCents, 50000);
+  assert.equal(r.sessionAmountCents, 47000); assert.equal(r.tipCents, 0); assert.equal(r.amountCents, 47000);
   assert.deepEqual(r.eventInfo, { occasionType: 'Just friends', occasion: 'Sunset sauna for six friends', heardAbout: 'Instagram', groupSize: 6, notes: '' });
   assert.deepEqual(r.location, { name: 'Ocean Beach', address: 'Ocean Beach, San Francisco, CA 94122', lat: 37.776163, lng: -122.511923 });
 });
@@ -59,7 +59,7 @@ test('creates a request authorized for the session price only, with event info',
 test('a cached page sending tipCents: 0 still books at the session price', async () => {
   const res = await call('post', '/', body({ tipCents: 0 }));
   assert.equal(res.statusCode, 201);
-  assert.equal(created[0].amountCents, 50000); assert.equal(created[0].tipCents, 0);
+  assert.equal(created[0].amountCents, 47000); assert.equal(created[0].tipCents, 0);
 });
 
 test('rejects a checkout tip and invalid event info with a specific message before creating anything', async () => {

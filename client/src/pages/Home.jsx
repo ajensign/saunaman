@@ -40,7 +40,7 @@ const FAQ = [
   ['Where do you set up?', 'We come to your chosen location: backyards, rooftops, offices and private venues around the Bay Area.'],
   ['What about weather?', "We run in fog and wind; we'll reschedule for unsafe conditions."],
   ['Is there a waiver?', 'waiver'],
-  ['How is a private session billed?', 'Hourly, with a 2-hour minimum: 1 Tent is $250/hour ($500 minimum), 2 Tents $350/hour ($700 minimum). Tips are optional and never added at checkout: after your session we send a link if you would like to tip the crew.'],
+  ['How is a private session billed?', 'Hourly, with a 2-hour minimum: 1 Tent is $235/hour ($470 minimum), 2 Tents $350/hour ($700 minimum). Tips are optional and never added at checkout: after your session we send a link if you would like to tip the crew.'],
   ['What if we stay longer?', 'Extra time is billed at the hourly rate to the card on file, in hourly increments.'],
   ['How far ahead should I book?', 'Weekends fill first, so 1–2 weeks ahead is best.'],
 ];

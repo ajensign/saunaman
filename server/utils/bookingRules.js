@@ -2,7 +2,7 @@ const { DateTime } = require('luxon');
 
 // Private sessions are billed hourly with a 2-hour minimum. Rates are in cents.
 const PACKAGES = {
-  1: { rateCents: 25000, comfortable: 12, maxPeople: 20 },
+  1: { rateCents: 23500, comfortable: 12, maxPeople: 20 },
   2: { rateCents: 35000, comfortable: 24, maxPeople: 40 },
 };
 const DURATIONS = [2, 3, 4];
