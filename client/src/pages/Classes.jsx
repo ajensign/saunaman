@@ -17,13 +17,13 @@ export function classWhen(start, duration) {
   return { day, time: `${t(s)}–${t(e)}` };
 }
 
-export function SiteHeader() {
+export function SiteHeader({ current = 'classes' }) {
   return (
     <header className="x-topnav">
       <Link className="x-logo" to="/" aria-label="Sauna Man home"><img className="x-logo__mark" src="/logo-mark.png" alt="Sauna Man logo" width="56" height="56" /></Link>
       <nav className="x-topnav__links" aria-label="Main">
         <Link to="/">Home</Link>
-        <Link to="/classes" aria-current="page">Classes</Link>
+        <Link to="/classes" aria-current={current === 'classes' ? 'page' : undefined}>Classes</Link>
         <Link to="/private">Private sessions</Link>
         <Link to="/waiver">Waiver</Link>
       </nav>
@@ -40,6 +40,8 @@ export function SiteFooter() {
         <Link to="/waiver">Sign the waiver</Link>
         <Link to="/gift-cards">Gift cards</Link>
         <Link to="/private">Private sessions</Link>
+        <Link to="/swim">Swim coaching</Link>
+        <Link to="/shop">Shop</Link>
       </nav>
     </footer>
   );

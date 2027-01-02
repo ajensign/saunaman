@@ -381,6 +381,8 @@ function Home({ bookingOnLoad = false }) {
             <Link to="/donate">Pay for a session</Link>
             <Link to="/gift-cards">Gift cards</Link>
             <Link to="/sponsor">Sponsor a community sauna</Link>
+            <Link to="/swim">Swim coaching</Link>
+            <Link to="/shop">Shop</Link>
           </nav>
         </footer>
       </div>

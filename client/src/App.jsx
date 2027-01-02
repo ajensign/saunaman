@@ -12,6 +12,9 @@ import PayInvoice from './pages/PayInvoice';
 import TipPage from './pages/TipPage';
 import Classes from './pages/Classes';
 import ClassConfirmed from './pages/ClassConfirmed';
+import Swim from './pages/Swim';
+import Shop from './pages/Shop';
+import ShopOrderConfirmed from './pages/ShopOrderConfirmed';
 import classesApi from './classesApi';
 import api from './api';
 import './App.css';
@@ -90,6 +93,9 @@ function App() {
           <Route path="/tip/:token" element={<TipPage />} />
           <Route path="/classes" element={<Classes />} />
           <Route path="/classes/confirmed" element={<ClassConfirmed />} />
+          <Route path="/swim" element={<Swim />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/order-confirmed" element={<ShopOrderConfirmed />} />
           <Route element={<main className="main-content"><Outlet /></main>}>
             <Route path="/book/:eventId" element={<BookEvent />} />
             <Route path="/cancel/:reservationId" element={<CancelReservation />} />

@@ -7,6 +7,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import api from '../api';
 import LocationPicker from '../components/LocationPicker';
 import AdminClasses from '../components/AdminClasses';
+import AdminSwim from '../components/AdminSwim';
 
 const localizer = momentLocalizer(moment);
 
@@ -380,10 +381,14 @@ function AdminDashboard() {
         <button className={`admin-tab ${tab === 'classes' ? 'active' : ''}`} onClick={() => setTab('classes')}>
           Classes
         </button>
+        <button className={`admin-tab ${tab === 'swim' ? 'active' : ''}`} onClick={() => setTab('swim')}>
+          Swim
+        </button>
       </div>
 
       {/* CLASSES TAB (drop-in group sessions, on AJ's API) */}
       {tab === 'classes' && <AdminClasses />}
+      {tab === 'swim' && <AdminSwim />}
 
       {/* AGENDA TAB */}
       {tab === 'agenda' && (

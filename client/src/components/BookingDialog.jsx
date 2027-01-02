@@ -525,6 +525,7 @@ function BookingDialog({ open, initialPackage, onClose }) {
               <div><h3>What to bring</h3><p>Swimsuit, towel, warm layers, sandals.</p></div>
               <div><h3>Where to meet</h3><p>We'll text you the exact spot the day before.</p></div>
             </div>
+            <p style={{ marginTop: 16 }}><a className="link" href="/shop">Add to your session: shop sauna &amp; swim gear &rarr;</a></p>
           </section>
         </div>
 

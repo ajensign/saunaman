@@ -92,6 +92,26 @@ app.use("/api/admin/events", requireAdmin, require("./routes/events").adminRoute
 app.use("/api/classes", require("./routes/classes").publicRouter);
 app.use("/api/admin/classes", requireAdmin, require("./routes/classes").adminRouter);
 
+// Open-water swim coaching requests (public request form; admin list)
+app.use("/api/swim", require("./routes/swim").publicRouter);
+app.use("/api/admin/swim", requireAdmin, require("./routes/swim").adminRouter);
+
+// Sauna Man shop (public catalog + Stripe Checkout) and gear-order fulfillment API.
+// Fulfillment accepts the dashboard's x-admin-token or a static x-admin-key (env SHOP_FULFILLMENT_KEY) for automation.
+const { createHash, timingSafeEqual } = require("crypto");
+function requireAdminOrKey(req, res, next) {
+  const key = req.headers["x-admin-key"];
+  const expected = process.env.SHOP_FULFILLMENT_KEY;
+  if (key && expected && expected.length >= 24) {
+    const a = createHash("sha256").update(String(key)).digest();
+    const b = createHash("sha256").update(expected).digest();
+    if (timingSafeEqual(a, b)) return next();
+  }
+  return requireAdmin(req, res, next);
+}
+app.use("/api/shop", require("./routes/shop").publicRouter);
+app.use("/api/gear-orders", requireAdminOrKey, require("./routes/shop").ordersRouter);
+
 // Admin routes (require token)
 app.use("/api/events", requireAdmin, require("./routes/events").adminRouter);
 app.use("/api/users", requireAdmin, require("./routes/users").adminRouter);
@@ -199,6 +219,9 @@ mongoose
     const classWorker = require('./utils/classes').service();
     classWorker.tick();
     setInterval(() => classWorker.tick(), 60000);
+    const gearWorker = require('./utils/shop').service();
+    gearWorker.tick();
+    setInterval(() => gearWorker.tick(), 60000);
 
     // Check for pending review emails every 60 minutes
     setInterval(sendPendingReviewEmails, 60 * 60 * 1000);

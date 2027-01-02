@@ -65,3 +65,15 @@
 .sm-site .sm-class h3 { margin: 0; }
 .sm-site .sm-class .x-cta, .sm-site .sm-class .chip { justify-self: start; margin-top: 8px; }
 .sm-site .sm-class-teaser .row dd { display: flex; align-items: center; }
+
+/* Swim coaching + Cold-water kit */
+.sm-site .sm-swim-form { max-width: 720px; position: relative; }
+.sm-site .sm-swim-gear { border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); padding: 16px; margin: 16px 0 0; display: grid; gap: 10px; }
+.sm-site .sm-swim-gear legend { padding: 0 6px; }
+.sm-site .sm-swim-gear .x-check { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; }
+.sm-site .sm-swim-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 62ch; }
+.sm-site .sm-kit { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sm-site .sm-kit__item { display: grid; gap: 6px; align-content: start; }
+.sm-site .sm-kit__item h3 { margin: 0; }
+.sm-site .sm-kit__item .x-input { max-width: 120px; }
+.sm-site .sm-kit__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-s); }

@@ -58,6 +58,7 @@ function ClassConfirmed() {
                 </div>
                 <p style={{ marginTop: 16 }}><a className="link" href={cls.mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
                 <p className="head__sub">A confirmation with a calendar invite is on its way to {result.email}. Haven't signed the waiver? <Link className="link" to="/waiver">Sign it here</Link>.</p>
+                <p style={{ marginTop: 16 }}><Link className="link" to="/shop">Add to your session: shop sauna &amp; swim gear &rarr;</Link></p>
                 <p style={{ marginTop: 16 }}><Link className="x-cta x-cta--quiet" to="/classes">Back to classes</Link></p>
               </div>
             )}
