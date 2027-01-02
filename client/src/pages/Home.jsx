@@ -180,7 +180,7 @@ function Home({ bookingOnLoad = false }) {
             <div className="cards">
               <div>
                 <h3>Included with every private session</h3>
-                <p>Your private sauna tent, set up at your place.</p>
+                <p>Your private sauna tent, set up at your chosen location.</p>
               </div>
             </div>
           </section>
