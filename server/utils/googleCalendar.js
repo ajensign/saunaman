@@ -31,6 +31,11 @@ async function query(auth, calendarId, start, end) {
   if (!result || result.errors?.length) throw new Error("Cannot read the configured calendar");
   return (result.busy || []).map(b => ({ date: b.start, duration: (new Date(b.end) - new Date(b.start)) / 60000 }));
 }
+// GOOGLE_BUSY_CALENDAR_IDS: comma-separated calendars that are only read for busy times (e.g. a
+// Workspace calendar shared free/busy-only). Bookings and availability are written to the connected calendar.
+function extraBusyCalendars() {
+  return (process.env.GOOGLE_BUSY_CALENDAR_IDS || '').split(',').map(v => v.trim()).filter(Boolean);
+}
 async function busy(start, end) {
   const connection = await Connection.findById("saunaman");
   if (!connection || connection.status !== "connected") throw new Error("Calendar connection unavailable");
@@ -42,18 +47,21 @@ async function busy(start, end) {
     const managedIds=new Set(managed.map(row=>row.googleEventId));
     const api=google.calendar({version:'v3',auth});
     const result=[];
-    let pageToken;
-    do {
-      const {data}=await api.events.list({calendarId:connection.calendarId,timeMin:start.toISOString(),timeMax:end.toISOString(),singleEvents:true,showDeleted:false,maxResults:2500,...(pageToken?{pageToken}:{})});
-      for(const event of data.items||[]) {
-        if(event.transparency==='transparent'||event.status==='cancelled'||managedIds.has(event.id)||managedIds.has(event.recurringEventId))continue;
-        const {DateTime}=require('luxon');
-        const at=part=>part.dateTime?new Date(part.dateTime):DateTime.fromISO(part.date,{zone:'America/Los_Angeles'}).toJSDate();
-        const from=at(event.start),to=at(event.end);
-        if(Number.isFinite(+from)&&to>from)result.push({date:from.toISOString(),duration:(to-from)/60000});
-      }
-      pageToken=data.nextPageToken;
-    } while(pageToken);
+    // The connected (written) calendar plus any read-only calendars whose events also block bookings.
+    for(const calendarId of [connection.calendarId,...extraBusyCalendars().filter(id=>id!==connection.calendarId)]) {
+      let pageToken;
+      do {
+        const {data}=await api.events.list({calendarId,timeMin:start.toISOString(),timeMax:end.toISOString(),singleEvents:true,showDeleted:false,maxResults:2500,...(pageToken?{pageToken}:{})});
+        for(const event of data.items||[]) {
+          if(event.transparency==='transparent'||event.status==='cancelled'||managedIds.has(event.id)||managedIds.has(event.recurringEventId))continue;
+          const {DateTime}=require('luxon');
+          const at=part=>part.dateTime?new Date(part.dateTime):DateTime.fromISO(part.date,{zone:'America/Los_Angeles'}).toJSDate();
+          const from=at(event.start),to=at(event.end);
+          if(Number.isFinite(+from)&&to>from)result.push({date:from.toISOString(),duration:(to-from)/60000});
+        }
+        pageToken=data.nextPageToken;
+      } while(pageToken);
+    }
     return result;
   }
   catch (error) {
@@ -61,7 +69,7 @@ async function busy(start, end) {
     throw error;
   }
 }
-module.exports = { oauth, encrypt, decrypt, query, busy };
+module.exports = { oauth, encrypt, decrypt, query, busy, extraBusyCalendars };
 
 async function eventClient() {
   const connection = await Connection.findById('saunaman');

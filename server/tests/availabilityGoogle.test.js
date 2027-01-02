@@ -26,3 +26,21 @@ test('Google availability excludes managed mirrors but preserves personal busy e
   assert.equal(page,2);assert.equal(busy.length,2);assert.equal(busy[0].duration,60);assert.equal(busy[1].duration,23*60);
  } finally {google.calendar=previous.calendar;Connection.findById=previous.connection;Mirror.find=previous.mirrors;}
 });
+test('Busy check also reads GOOGLE_BUSY_CALENDAR_IDS (read-only calendars) besides the connected calendar',async()=>{
+ const previous={calendar:google.calendar,connection:Connection.findById,mirrors:Mirror.find,extra:process.env.GOOGLE_BUSY_CALENDAR_IDS};
+ process.env.CALENDAR_TOKEN_ENCRYPTION_KEY='a'.repeat(64);
+ process.env.GOOGLE_CLIENT_ID='test';process.env.GOOGLE_CLIENT_SECRET='test';process.env.GOOGLE_REDIRECT_URI='http://localhost/callback';
+ process.env.GOOGLE_BUSY_CALENDAR_IDS=' business@example.com , write-cal ';
+ const seen=[];
+ try {
+  Connection.findById=async()=>({status:'connected',calendarId:'write-cal',token:calendar.encrypt('fake-refresh')});
+  Mirror.find=()=>({select:()=>({lean:async()=>[]})});
+  google.calendar=()=>({events:{list:async({calendarId})=>{
+   seen.push(calendarId);
+   return {data:{items:[{id:calendarId+'-e',start:{dateTime:'2027-03-10T10:00:00-08:00'},end:{dateTime:'2027-03-10T12:00:00-08:00'}}]}};
+  }}});
+  const busy=await calendar.busy(new Date('2027-03-10T00:00:00-08:00'),new Date('2027-03-11T00:00:00-08:00'));
+  assert.deepEqual(seen,['write-cal','business@example.com']);
+  assert.equal(busy.length,2);
+ } finally {google.calendar=previous.calendar;Connection.findById=previous.connection;Mirror.find=previous.mirrors;if(previous.extra===undefined)delete process.env.GOOGLE_BUSY_CALENDAR_IDS;else process.env.GOOGLE_BUSY_CALENDAR_IDS=previous.extra;}
+});
