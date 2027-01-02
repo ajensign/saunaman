@@ -40,7 +40,7 @@ beforeEach(() => {
 test('swim request: saves with package + gear totals and emails owner and requester', async () => {
   const out = await svc.createRequest(goodRequest());
   assert.equal(out.ok, true);
-  assert.equal(out.estimatedTotal, 440);
+  assert.equal(out.estimatedTotal, 260);
   const saved = requests.rows[0];
   assert.equal(saved.email, 'dana@example.com');
   assert.equal(saved.experience, 'Pool swimmer');
@@ -56,7 +56,7 @@ test('swim request: validation', async () => {
   }
   assert.equal(requests.rows.length, 0);
   const none = await svc.createRequest(goodRequest({ gear: undefined, package: 'single' }));
-  assert.equal(none.estimatedTotal, 110);
+  assert.equal(none.estimatedTotal, 60);
 });
 
 test('swim request: email failure still saves', async () => {
@@ -178,9 +178,9 @@ test('gear confirm rejects bad or foreign sessions', async () => {
 });
 
 test('email templates escape input and include totals + address', () => {
-  const r = { name: '<b>x</b>', email: 'a@b.co', phone: '4155551234', experience: 'Pool swimmer', package: { label: '4-pack', price: 400 }, gear: [{ label: 'Moldable silicone ear plugs', price: 10 }], estimatedTotal: 410, availability: 'Sat', goals: '' };
+  const r = { name: '<b>x</b>', email: 'a@b.co', phone: '4155551234', experience: 'Pool swimmer', package: { label: '4-pack', price: 220 }, gear: [{ label: 'Moldable silicone ear plugs', price: 10 }], estimatedTotal: 230, availability: 'Sat', goals: '' };
   const owner = emailTpl.ownerHtml(r);
-  assert.ok(!owner.includes('<b>x</b>') && owner.includes('$410') && owner.includes('ear plugs'));
+  assert.ok(!owner.includes('<b>x</b>') && owner.includes('$230') && owner.includes('ear plugs'));
   assert.ok(emailTpl.confirmationHtml(r).includes('AJ will reply within 24 hours to confirm a time; payment is arranged after confirmation.'));
   const o = { _id: 'o1', items: [{ label: 'Full kit', quantity: 1, amount: 65 }], subtotal: 65, shipping: 0, total: 65, email: 'a@b.co', shippingName: 'A B', shippingAddress: { line1: '1 Main', city: 'SF', state: 'CA', postal_code: '94123', country: 'US' } };
   assert.ok(emailTpl.gearOwnerHtml(o).includes('94123'));

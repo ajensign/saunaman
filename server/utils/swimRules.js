@@ -9,8 +9,8 @@ const swimGear = (catalog = SHOP_CATALOG) => catalog.products
 
 const SWIM_CONFIG = {
   packages: [
-    { id: 'single', label: 'Single session', detail: '60-min 1:1', price: 110 },
-    { id: 'four-pack', label: '4-pack', detail: 'Four 60-min 1:1 sessions', price: 400 },
+    { id: 'single', label: 'Single session', detail: '60-min 1:1', price: 60 },
+    { id: 'four-pack', label: '4-pack', detail: 'Four 60-min 1:1 sessions', price: 220 },
   ],
   experienceLevels: [
     { id: 'new', label: 'New to open water' },
