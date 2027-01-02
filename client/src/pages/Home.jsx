@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
+import classesApi from '../classesApi';
 import BookingDialog from '../components/BookingDialog';
 import { PACKAGES, MIN_PRICE, money } from '../pricing';
 import heroImg from '../images/site/hero_goldengate_group.jpg';
@@ -59,6 +60,8 @@ function Home({ bookingOnLoad = false }) {
   const [reviews, setReviews] = useState([]);
   // Approved 5-star private-session reviews. Quoted, but kept out of the average (they are hand-picked).
   const [featured, setFeatured] = useState([]);
+  // Upcoming drop-in classes (AJ's API). The nav link and teaser only show when there are some.
+  const [classes, setClasses] = useState([]);
 
   useEffect(() => {
     api.get('/events?type=public')
@@ -69,6 +72,7 @@ function Home({ bookingOnLoad = false }) {
       .catch(() => {});
     api.get('/reviews').then(res => setReviews(res.data)).catch(() => {});
     api.get('/session-reviews/featured').then(res => setFeatured(res.data)).catch(() => {});
+    classesApi.get('/classes').then(res => setClasses(Array.isArray(res.data) ? res.data : [])).catch(() => {});
   }, []);
 
   const openBooking = pkg => e => { e?.preventDefault(); setBooking({ open: true, pkg: pkg || null }); };
@@ -87,6 +91,7 @@ function Home({ bookingOnLoad = false }) {
         <header className="x-topnav">
           <a className="x-logo" href="#top" aria-label="Sauna Man home"><img className="x-logo__mark" src="/logo-mark.png" alt="Sauna Man logo" width="56" height="56" /></a>
           <nav className="x-topnav__links" aria-label="Main">
+            {classes.length > 0 && <Link to="/classes">Classes</Link>}
             <a href="#how">How it works</a>
             <a href="#where">Locations</a>
             <a href="#private">Private events</a>
@@ -119,6 +124,29 @@ function Home({ bookingOnLoad = false }) {
             <p className="x-manifesto__text">Some experiences you just pass through. Others you walk away from better for having done. This is one of them. Heat that slows you down, cold that wakes you up, and good people beside you for both. You leave clearer, calmer and a little more alive than when you arrived.</p>
             <p style={{ marginTop: 20 }}><Link className="link" to="/sponsor">Like what we're about? Sponsor a community sauna &rarr;</Link></p>
           </section>
+
+          {classes.length > 0 && (
+            <section className="section" id="classes">
+              <div className="head">
+                <p className="head__eyebrow">Drop-in classes</p>
+                <h2>Join a group sauna session.</h2>
+                <p className="head__sub">No group needed: grab a spot or two in an upcoming session.</p>
+              </div>
+              <div className="breakdown sm-events sm-class-teaser">
+                <dl>
+                  {classes.slice(0, 3).map(c => (
+                    <div className="row" key={c._id}>
+                      <dt>{c.title}<small>{formatEventDate(c.start)} · {c.locationName} · {money(c.price)}/spot</small></dt>
+                      <dd>{c.soldOut ? <span className="chip">Sold out</span> : <Link className="x-cta x-cta--quiet" to="/classes">Book a spot</Link>}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="x-ctas" style={{ marginTop: 16 }}>
+                <Link className="x-cta" to="/classes">See all classes</Link>
+              </div>
+            </section>
+          )}
 
           <section className="section" id="aj">
             <div className="x-split x-split--even">

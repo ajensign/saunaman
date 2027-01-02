@@ -88,6 +88,10 @@ app.use("/api/invoices", require("./routes/invoices").publicRouter);
 
 app.use("/api/admin/events", requireAdmin, require("./routes/events").adminRouter);
 
+// Drop-in classes (public list + Stripe Checkout; admin CRUD + roster)
+app.use("/api/classes", require("./routes/classes").publicRouter);
+app.use("/api/admin/classes", requireAdmin, require("./routes/classes").adminRouter);
+
 // Admin routes (require token)
 app.use("/api/events", requireAdmin, require("./routes/events").adminRouter);
 app.use("/api/users", requireAdmin, require("./routes/users").adminRouter);
@@ -192,6 +196,9 @@ mongoose
     const requestWorker = require('./utils/bookingRequests');
     requestWorker.tick();
     setInterval(() => requestWorker.tick(), 30000);
+    const classWorker = require('./utils/classes').service();
+    classWorker.tick();
+    setInterval(() => classWorker.tick(), 60000);
 
     // Check for pending review emails every 60 minutes
     setInterval(sendPendingReviewEmails, 60 * 60 * 1000);

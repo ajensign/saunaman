@@ -10,6 +10,9 @@ import LeaveReview from './pages/LeaveReview';
 import Waiver from './pages/Waiver';
 import PayInvoice from './pages/PayInvoice';
 import TipPage from './pages/TipPage';
+import Classes from './pages/Classes';
+import ClassConfirmed from './pages/ClassConfirmed';
+import classesApi from './classesApi';
 import api from './api';
 import './App.css';
 
@@ -59,6 +62,10 @@ function AdminLoader() {
       const { data } = await api.post('/admin/verify', { path: location.pathname, password });
       if (!data.valid) { setLoginError('Incorrect password'); return; }
       api.defaults.headers.common['x-admin-token'] = data.token;
+      // Classes run on a separate API; sign in there with the same path and password.
+      classesApi.post('/admin/verify', { path: location.pathname, password })
+        .then(r => { if (r.data?.valid) classesApi.defaults.headers.common['x-admin-token'] = r.data.token; })
+        .catch(() => {});
       const mod = await import('./pages/AdminDashboard');
       setAdminDashboard(() => mod.default); setPassword('');
     } catch { setLoginError('Unable to sign in'); }
@@ -81,6 +88,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/private" element={<PrivateEvents />} />
           <Route path="/tip/:token" element={<TipPage />} />
+          <Route path="/classes" element={<Classes />} />
+          <Route path="/classes/confirmed" element={<ClassConfirmed />} />
           <Route element={<main className="main-content"><Outlet /></main>}>
             <Route path="/book/:eventId" element={<BookEvent />} />
             <Route path="/cancel/:reservationId" element={<CancelReservation />} />

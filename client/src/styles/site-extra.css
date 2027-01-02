@@ -58,3 +58,10 @@
 .sm-site .sm-tip__copy { display: grid; gap: 8px; }
 .sm-site .sm-tip__quote { font-style: italic; white-space: pre-wrap; }
 .sm-site .sm-tip__ig { justify-self: start; }
+
+/* Drop-in classes */
+.sm-site .sm-classes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sm-site .sm-class { display: grid; gap: 6px; align-content: start; }
+.sm-site .sm-class h3 { margin: 0; }
+.sm-site .sm-class .x-cta, .sm-site .sm-class .chip { justify-self: start; margin-top: 8px; }
+.sm-site .sm-class-teaser .row dd { display: flex; align-items: center; }
