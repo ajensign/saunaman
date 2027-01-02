@@ -10,7 +10,8 @@ const path = require("path");
 
 app.use(cors());
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), require('./routes/bookingRequests').webhook);
-app.use(express.json());
+const jsonBody = express.json();
+app.use((req, res, next) => (req.path.startsWith('/api/admin/legacy') ? next() : jsonBody(req, res, next)));
 
 // Request logger
 app.use((req, res, next) => {
@@ -47,7 +48,9 @@ const ADMIN_PATH = process.env.ADMIN_PATH || "/admin-secret-dashboard-254";
 const { requiresAdminPassword, verifyAdminPassword } = require("./utils/adminPassword");
 
 app.post("/api/admin/verify", async (req, res) => {
-  const { path, password } = req.body || {};
+  const { path } = req.body || {};
+  // Automation may send the password in a header instead of the body.
+  const password = (req.body || {}).password || (typeof req.headers["x-admin-password"] === "string" ? req.headers["x-admin-password"] : undefined);
   if (path !== ADMIN_PATH) return res.json({ valid: false });
   if (requiresAdminPassword() && !password) {
     return res.json({ valid: false, requiresPassword: true });
@@ -87,6 +90,9 @@ app.use("/api/gift-cards", require("./routes/giftCards").publicRouter);
 app.use("/api/invoices", require("./routes/invoices").publicRouter);
 
 app.use("/api/admin/events", requireAdmin, require("./routes/events").adminRouter);
+
+// One-time import from the old backend (admin only; inserts missing records, never overwrites).
+app.use("/api/admin/legacy", requireAdmin, express.json({ limit: "10mb" }), require("./routes/legacyImport"));
 
 // Drop-in classes (public list + Stripe Checkout; admin CRUD + roster)
 app.use("/api/classes", require("./routes/classes").publicRouter);
